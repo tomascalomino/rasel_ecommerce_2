@@ -3,6 +3,12 @@
 Este historial registra cambios ya aplicados. El comportamiento vigente se
 documenta en `CURRENT_SYSTEM.md` y los procedimientos en `OPERATIONS.md`.
 
+## 2026-12-03 — Medalla de oro BAIOOC 2026 (1.17.0)
+
+- El inicio destaca el oro del blend RaSel con la medalla, una explicación
+  breve de la cata a ciegas y accesos a la tienda y a la cobertura del premio.
+- Tienda enlaza al reconocimiento desde una mención encima del catálogo.
+
 ## 2026-11-24 — Checkout, conciliación manual y disponibilidad (1.16.6)
 
 - Cada ciclo del carrito recupera el pedido o la reserva existente al repetir
