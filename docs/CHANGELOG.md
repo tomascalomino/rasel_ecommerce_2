@@ -3,6 +3,11 @@
 Este historial registra cambios ya aplicados. El comportamiento vigente se
 documenta en `CURRENT_SYSTEM.md` y los procedimientos en `OPERATIONS.md`.
 
+## 2026-12-04 — Ancho del video de portada en celular (1.17.4)
+
+- La altura de la ventana adapta el degradado y los controles. El video
+  ocupa el ancho disponible en proporción 9:16 hasta el límite de 700 px.
+
 ## 2026-12-04 — Portada, catálogo y fichas más compactos en celular (1.17.3)
 
 - La navegación y la franja de envío ocupan menos altura en celular. El video

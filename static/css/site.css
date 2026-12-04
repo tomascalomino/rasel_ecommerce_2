@@ -459,7 +459,9 @@ a {
 
 @media (max-width: 768px) {
   .hero-full {
-    --hero-actions-inset: 32px;
+    --hero-media-height: min(700px, calc(100vw * 16 / 9));
+    --hero-overlay-shift: 0px;
+    --hero-actions-inset: calc(32px + var(--hero-overlay-shift));
     min-height: 0;
     padding: 0;
     display: grid;
@@ -468,6 +470,12 @@ a {
     background-image: none !important;
     background-color: var(--card);
     color: var(--text);
+  }
+
+  @supports (height: 1svh) {
+    .hero-full {
+      --hero-overlay-shift: clamp(0px, calc(var(--hero-media-height) - 78svh), 25svh);
+    }
   }
 
   .hero-full::before {
@@ -484,10 +492,10 @@ a {
       rgba(251, 248, 240, .95) 0%,
       rgba(251, 248, 240, .85) 8%,
       rgba(251, 248, 240, 0) 13%,
-      rgba(251, 248, 240, 0) 65%,
-      rgba(251, 248, 240, .86) 72%,
-      rgba(251, 248, 240, .96) 84%,
-      rgba(251, 248, 240, .99) 100%);
+      rgba(251, 248, 240, 0) calc(65% - var(--hero-overlay-shift) * .65),
+      rgba(251, 248, 240, .86) calc(72% - var(--hero-overlay-shift) * .72),
+      rgba(251, 248, 240, .96) calc(84% - var(--hero-overlay-shift) * .84),
+      var(--card) calc(100% - var(--hero-overlay-shift)));
   }
 
   .hero-mobile-media {
@@ -497,7 +505,6 @@ a {
     width: 100%;
     aspect-ratio: 9 / 16;
     max-height: 700px;
-    max-height: min(700px, 78svh);
     background: var(--card);
   }
 
@@ -576,8 +583,9 @@ a {
 
   .hero-full .hero-desc {
     grid-area: 2 / 1;
+    z-index: 2;
     justify-self: center;
-    margin: 22px var(--pad) 0;
+    margin: calc(22px - var(--hero-overlay-shift)) var(--pad) 0;
     font-size: 15px;
     line-height: 1.5;
     color: var(--text-2);
@@ -593,6 +601,7 @@ a {
 
   .hero-full .hero-trust {
     grid-area: 3 / 1;
+    z-index: 2;
     margin: 16px var(--pad) 30px;
     padding: 12px;
     border-radius: var(--radius);

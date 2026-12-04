@@ -120,10 +120,11 @@ UptimeRobot → GET https://rasel.ar/healthz
   mesa, con un degradado crema y texto oscuro. La descripción y los beneficios
   quedan debajo; así el acceso a tienda aparece antes de terminar el video.
   La barra de navegación y la franja de envío son más compactas en celular.
-  El área visual se limita a 700 px y al 78% de la altura visible cuando el
-  navegador admite esa unidad. Si el límite reduce el ancho del video, la
-  escena completa se centra sobre fondo crema. Los botones conservan dos
-  columnas y un mínimo táctil de 50 px en celular.
+  El video vuelve a ocupar el ancho disponible hasta el límite de 700 px de
+  altura. Si ese límite reduce su ancho, la escena completa se centra sobre
+  fondo crema. En ventanas bajas, el degradado y los controles se adelantan
+  dentro de la portada. Los botones conservan dos columnas y un mínimo táctil
+  de 50 px en celular.
   La burbuja flotante de WhatsApp se oculta mientras esos botones están visibles
   y reaparece al desplazarse fuera de ellos. También se oculta si se superpone
   a un indicador de stock, un precio o un control de compra en el catálogo o
