@@ -461,11 +461,13 @@ a {
   .hero-full {
     --hero-media-height: min(700px, calc(100vw * 16 / 9));
     --hero-overlay-shift: 0px;
-    --hero-actions-inset: calc(32px + var(--hero-overlay-shift));
+    --hero-fade-height: calc(var(--hero-media-height) - var(--hero-overlay-shift));
     min-height: 0;
     padding: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    /* La primera fila termina en los botones. El video sigue detrás del degradado. */
+    grid-template-rows: calc(var(--hero-fade-height) - 32px) auto auto;
     isolation: isolate;
     background-image: none !important;
     background-color: var(--card);
@@ -485,7 +487,8 @@ a {
   .hero-full::after {
     content: "";
     grid-area: 1 / 1;
-    align-self: stretch;
+    align-self: start;
+    height: var(--hero-media-height);
     z-index: 1;
     pointer-events: none;
     background: linear-gradient(to bottom,
@@ -495,13 +498,14 @@ a {
       rgba(251, 248, 240, 0) calc(65% - var(--hero-overlay-shift) * .65),
       rgba(251, 248, 240, .86) calc(72% - var(--hero-overlay-shift) * .72),
       rgba(251, 248, 240, .96) calc(84% - var(--hero-overlay-shift) * .84),
-      var(--card) calc(100% - var(--hero-overlay-shift)));
+      var(--card) var(--hero-fade-height));
   }
 
   .hero-mobile-media {
     display: block;
     position: relative;
     grid-area: 1 / 1;
+    align-self: start;
     width: 100%;
     aspect-ratio: 9 / 16;
     max-height: 700px;
@@ -532,14 +536,25 @@ a {
     left: 10px;
     top: 16px;
     z-index: 3;
+    isolation: isolate;
     min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid rgba(255, 255, 255, .65);
-    border-radius: 12px;
-    background: rgba(46, 51, 36, .9);
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
     color: white;
-    font: 600 14px var(--font);
+    font: 600 12px var(--font);
     cursor: pointer;
+  }
+
+  .hero-video-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 6px 0;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, .65);
+    border-radius: 9px;
+    background: rgba(46, 51, 36, .9);
   }
 
   .hero-video-toggle:focus-visible {
@@ -555,7 +570,7 @@ a {
     grid-area: 1 / 1;
     align-self: end;
     z-index: 2;
-    margin: 0 var(--pad) calc(var(--hero-actions-inset) + 56px);
+    margin: 0 var(--pad) 56px;
     font-size: clamp(23px, 7.55vw, 32px);
     line-height: 1.08;
     color: var(--deep-olive);
@@ -569,7 +584,7 @@ a {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
-    margin: 0 var(--pad) var(--hero-actions-inset);
+    margin: 0 var(--pad);
   }
 
   .hero-full .cta-row .btn {
@@ -583,9 +598,10 @@ a {
 
   .hero-full .hero-desc {
     grid-area: 2 / 1;
+    align-self: start;
     z-index: 2;
     justify-self: center;
-    margin: calc(22px - var(--hero-overlay-shift)) var(--pad) 0;
+    margin: 18px var(--pad) 0;
     font-size: 15px;
     line-height: 1.5;
     color: var(--text-2);

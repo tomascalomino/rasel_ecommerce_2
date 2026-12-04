@@ -3,6 +3,11 @@
 Este historial registra cambios ya aplicados. El comportamiento vigente se
 documenta en `CURRENT_SYSTEM.md` y los procedimientos en `OPERATIONS.md`.
 
+## 2026-12-04 — Ajuste de espaciado en la portada móvil (1.17.5)
+
+- La descripción luce más cerca de los botones de portada. El control de
+  pausa ocupa menos espacio visual y conserva su altura táctil de 44 px.
+
 ## 2026-12-04 — Ancho del video de portada en celular (1.17.4)
 
 - La altura de la ventana adapta el degradado y los controles. El video

@@ -117,8 +117,8 @@ UptimeRobot → GET https://rasel.ar/healthz
   768 px muestra el video de la botella sirviendo aceite sobre guacamole,
   completo en su proporción vertical original 9:16, sin recorte ni deformación.
   El título y los dos botones se superponen sobre la
-  mesa, con un degradado crema y texto oscuro. La descripción y los beneficios
-  quedan debajo; así el acceso a tienda aparece antes de terminar el video.
+  mesa, con un degradado crema y texto oscuro. La descripción empieza justo
+  debajo de los botones y le sigue el bloque de beneficios.
   La barra de navegación y la franja de envío son más compactas en celular.
   El video vuelve a ocupar el ancho disponible hasta el límite de 700 px de
   altura. Si ese límite reduce su ancho, la escena completa se centra sobre
@@ -137,8 +137,8 @@ UptimeRobot → GET https://rasel.ar/healthz
   mantener las proporciones sin deformación. El video y el fotograma
   respetan esa proporción. Se sirve como estático versionado con WhiteNoise, se
   reproduce en bucle dentro de la página y ofrece **Pausar video / Reanudar video**
-  en la esquina superior izquierda, a 16 px del borde superior, evitando tanto el
-  texto comercial como el botón flotante de WhatsApp.
+  en la esquina superior izquierda, a 16 px del borde superior, con un estilo
+  compacto y una altura táctil de al menos 44 px.
   Se pausa
   al salir de pantalla o al ocultar la pestaña, conservando una pausa elegida
   por el visitante. Un fotograma WebP queda como alternativa sin JavaScript,
