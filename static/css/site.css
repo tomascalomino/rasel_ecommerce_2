@@ -74,21 +74,21 @@ a {
 }
 
 .baiooc-award {
-  --award-cream: #faf7ec;
-  --award-sage: #e4e9d3;
+  --award-cream: #fcf8ec;
+  --award-honey: #f0e3c6;
   --award-ink: #293621;
   --award-copy: #3e4936;
   --award-gold: #73521c;
   --award-rule: #b99451;
-  --award-border: #c1c4a7;
-  --award-halo: rgba(222, 184, 98, .32);
+  --award-border: #cdba8e;
+  --award-halo: rgba(221, 178, 91, .36);
 
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
     "medal heading"
     "copy copy"
-    "actions actions";
+    "source source";
   align-items: center;
   gap: 12px clamp(11px, 3.5vw, 16px);
   padding: clamp(14px, 4vw, 40px);
@@ -96,7 +96,7 @@ a {
   scroll-margin-top: 100px;
   border: 1px solid var(--award-border);
   border-radius: var(--radius);
-  background: linear-gradient(115deg, var(--award-cream), var(--award-sage));
+  background: linear-gradient(115deg, var(--award-cream), var(--award-honey));
   color: var(--award-ink);
   box-shadow: var(--shadow-soft);
 }
@@ -152,21 +152,6 @@ a {
   line-height: 1.45;
 }
 
-.baiooc-award-actions {
-  grid-area: actions;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  align-items: center;
-}
-
-.btn.baiooc-award-shop {
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 9px;
-  font-size: .9375rem;
-}
-
 .baiooc-award-source,
 .baiooc-award-note {
   display: inline-flex;
@@ -177,7 +162,10 @@ a {
 }
 
 .baiooc-award-source {
+  grid-area: source;
+  justify-self: start;
   font-size: .9375rem;
+  font-weight: 700;
 }
 
 .baiooc-award-note {
@@ -198,16 +186,12 @@ a {
   outline-offset: 3px;
 }
 
-.baiooc-award .baiooc-award-shop:focus-visible {
-  outline-color: var(--award-ink);
-}
-
 @media (min-width: 769px) {
   .baiooc-award {
     grid-template-areas:
       "medal heading"
       "medal copy"
-      "medal actions";
+      "medal source";
     row-gap: 8px;
     column-gap: clamp(24px, 4vw, 48px);
   }

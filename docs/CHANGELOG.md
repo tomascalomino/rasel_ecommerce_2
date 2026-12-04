@@ -3,6 +3,10 @@
 Este historial registra cambios ya aplicados. El comportamiento vigente se
 documenta en `CURRENT_SYSTEM.md` y los procedimientos en `OPERATIONS.md`.
 
+## 2026-12-03 — Paleta cálida y acceso al premio BAIOOC (1.17.2)
+
+- El banner usa crema y dorado y presenta **Ver premio** como único enlace.
+
 ## 2026-12-03 — Banner claro para la medalla BAIOOC (1.17.1)
 
 - La medalla se integra a un fondo crema y salvia con un acento dorado. Una

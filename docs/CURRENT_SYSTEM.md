@@ -81,10 +81,10 @@ UptimeRobot → GET https://rasel.ar/healthz
   coloca primero las botellas y después los packs.
 - Entre la portada y **Nuestra selección**, el inicio presenta la medalla de
   oro del blend RaSel de aceite de oliva virgen extra en BAIOOC 2026. Sobre
-  un degradado entre crema y salvia, una máscara CSS oculta el fondo negro de
+  un degradado cálido en crema y dorado, una máscara CSS oculta el fondo negro de
   la imagen del premio y conserva su arte original. El banner explica la cata
-  a ciegas y enlaza a la tienda y a la mención de RaSel en la lista de premiados
-  de ENOLIFE. Tienda incluye un enlace al reconocimiento del inicio.
+  a ciegas y ofrece **Ver premio**, que lleva a la mención de RaSel en la lista
+  de premiados de ENOLIFE. Tienda incluye un enlace al reconocimiento del inicio.
 - Debajo de **Nuestra selección**, el inicio muestra avisos compactos del mismo
   tamaño en escritorio: Mercado Pago aparece primero cuando está habilitado y,
   debajo, se ofrecen precios preferenciales para compras mayoristas. En móvil,
