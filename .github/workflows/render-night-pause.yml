@@ -1,0 +1,45 @@
+name: Render night pause
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+      timezone: America/Argentina/Buenos_Aires
+    - cron: '0,5,15 5 * * *'
+      timezone: America/Argentina/Buenos_Aires
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-night-pause-production
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: github.repository == 'tomascalomino/rasel_ecommerce_2' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: render-production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Apply the production window
+        env:
+          NIGHT_PAUSE_ENABLED: ${{ vars.RENDER_NIGHT_PAUSE_ENABLED }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [[ "$EVENT_NAME" == 'workflow_dispatch' ]]; then
+            python -u scripts/render_night_pause.py production resume-manual
+          elif [[ "$NIGHT_PAUSE_ENABLED" != '1' ]]; then
+            echo 'Scheduled production pause is disabled.'
+          else
+            case "$SCHEDULE" in
+              '0 4 * * *') python -u scripts/render_night_pause.py production suspend ;;
+              '0,5,15 5 * * *') python -u scripts/render_night_pause.py production resume ;;
+              *) echo 'Unexpected production schedule.' >&2; exit 1 ;;
+            esac
+          fi

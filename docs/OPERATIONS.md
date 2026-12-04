@@ -673,6 +673,59 @@ es 24 horas desde su registro. No se configuró ningún cron ni worker.
   eventos ni redatar compras al reactivarla. El píxel y los envíos de servidor
   comparten la misma elección de consentimiento.
 
+## Pausa nocturna de Render
+
+`.github/workflows/render-night-pause.yml` ejecuta el control desde GitHub
+Actions en `main`, fuera de Render. Apunta al servicio productivo
+`rasel_ecommerce_2` de la rama `main`. Los horarios se expresan en
+`America/Argentina/Buenos_Aires`.
+
+- A las 04:00 pide la suspensión. Si GitHub demora el inicio hasta las
+  04:10 o más, omite esa suspensión.
+- A las 05:00 pide reactivar las suspensiones de usuario y verifica que
+  `https://rasel.ar/healthz` devuelva `ok`. A las 05:05 y 05:15 vuelve a
+  comprobar y reintenta si el servicio sigue suspendido. GitHub puede
+  demorar una ejecución. Un fallo queda visible en Actions.
+- Una hora de suspensión efectiva ahorra aproximadamente una hora del cupo
+  compartido. Durante ese lapso no se puede comprar y los webhooks que llegan
+  a la aplicación no reciben respuesta de Django. UptimeRobot puede registrar
+  la caída y la recuperación.
+
+Para probar staging, ejecutar desde una copia del candidato, con staging
+disponible y sin otros testers usando el ambiente:
+
+```powershell
+python scripts/render_night_pause.py staging smoke
+```
+
+La prueba pide una clave temporal en la consola sin mostrarla. Verifica
+`/healthz`, suspende únicamente `rasel-mp-staging` en `bundle_work`, comprueba
+que el endpoint deja de responder y reactiva el servicio incluso si falla la
+verificación de suspensión. Confirmar que la prueba termina con `/healthz`
+restaurado y revocar la clave temporal.
+
+Para habilitar la programación, usar el Environment de GitHub
+`render-production`, restringido a la rama `main`. Después de aprobar y
+promover el candidato, guardar una clave dedicada del workspace `rasel_bdd`
+como secreto `RENDER_API_KEY`, con permiso de lectura y escritura de servicios
+y los demás permisos sin acceso. Definir `RENDER_NIGHT_PAUSE_ENABLED=1` en ese
+Environment para activar los horarios. Mantener activas las notificaciones de
+fallos de Actions. Si el repositorio público pasa 60 días sin actividad,
+GitHub puede desactivar el horario. Comprobar que el workflow siga habilitado
+antes de contar con el ahorro.
+
+Para hacer una suspensión manual fuera de este ciclo, fijar primero
+`RENDER_NIGHT_PAUSE_ENABLED=0` y verificar que no haya una ejecución en curso.
+Una reactivación programada también puede levantar una suspensión manual si
+la programación sigue habilitada. Para recuperar la tienda en cualquier
+momento, ejecutar **Render night pause → Run workflow** desde `main` o usar
+**Resume** desde el entorno **Production** en Render. Confirmar que
+`https://rasel.ar/healthz` responde y que la tienda abre.
+
+Referencias: [API de Render](https://render.com/docs/api),
+[cuota de instancias Free](https://render.com/docs/free#monthly-usage-limits) y
+[programación de GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
 ## Despliegue y rollback
 
 Los pushes a `bundle_work` despliegan automáticamente el servicio de staging.
