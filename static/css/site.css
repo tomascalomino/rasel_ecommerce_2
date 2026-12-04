@@ -74,6 +74,15 @@ a {
 }
 
 .baiooc-award {
+  --award-cream: #faf7ec;
+  --award-sage: #e4e9d3;
+  --award-ink: #293621;
+  --award-copy: #3e4936;
+  --award-gold: #73521c;
+  --award-rule: #b99451;
+  --award-border: #c1c4a7;
+  --award-halo: rgba(222, 184, 98, .32);
+
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
@@ -81,24 +90,31 @@ a {
     "copy copy"
     "actions actions";
   align-items: center;
-  gap: 12px 14px;
-  padding: clamp(15px, 4vw, 40px);
+  gap: 12px clamp(11px, 3.5vw, 16px);
+  padding: clamp(14px, 4vw, 40px);
   margin-bottom: 26px;
   scroll-margin-top: 100px;
-  border: 1px solid #545035;
+  border: 1px solid var(--award-border);
   border-radius: var(--radius);
-  background: linear-gradient(112deg, #14150f, #272c1c);
-  color: #f9f3e5;
+  background: linear-gradient(115deg, var(--award-cream), var(--award-sage));
+  color: var(--award-ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.baiooc-award-art {
+  grid-area: medal;
+  display: grid;
+  place-items: center;
+  width: clamp(76px, 24vw, 110px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--award-halo), transparent 71%);
 }
 
 .baiooc-award-medal {
-  grid-area: medal;
   display: block;
-  width: clamp(70px, 22vw, 102px);
+  width: 100%;
   height: auto;
-  border: 1px solid #75613b;
-  border-radius: 12px;
-  background: #000;
+  mask: url("../img/baiooc-2026-silhouette.png") center / contain no-repeat;
 }
 
 .baiooc-award-heading {
@@ -106,23 +122,33 @@ a {
 }
 
 .baiooc-award-edition {
-  margin: 0 0 4px;
-  color: #ebcb84;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 5px;
+  color: var(--award-gold);
   font-size: .8125rem;
   font-weight: 700;
   letter-spacing: .12em;
 }
 
+.baiooc-award-edition::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: var(--award-rule);
+}
+
 .baiooc-award-heading h2 {
   margin: 0;
-  font: 600 clamp(1.625rem, 6.5vw, 2.25rem)/1.08 var(--font-serif);
+  font: 600 clamp(1.375rem, 6.7vw, 2.375rem)/1.08 var(--font-serif);
 }
 
 .baiooc-award-copy {
   grid-area: copy;
   max-width: 52ch;
   margin: 0;
-  color: #ede5d2;
+  color: var(--award-copy);
   line-height: 1.45;
 }
 
@@ -137,15 +163,8 @@ a {
 .btn.baiooc-award-shop {
   min-height: 44px;
   padding: 8px 12px;
-  border-color: transparent;
   border-radius: 9px;
-  background: #f1d28d;
-  color: #262316;
   font-size: .9375rem;
-}
-
-.btn.baiooc-award-shop:hover {
-  background: #fae1a7;
 }
 
 .baiooc-award-source,
@@ -158,7 +177,6 @@ a {
 }
 
 .baiooc-award-source {
-  color: #f9f3e5;
   font-size: .9375rem;
 }
 
@@ -181,7 +199,7 @@ a {
 }
 
 .baiooc-award .baiooc-award-shop:focus-visible {
-  outline-color: #f9f3e5;
+  outline-color: var(--award-ink);
 }
 
 @media (min-width: 769px) {
@@ -194,8 +212,8 @@ a {
     column-gap: clamp(24px, 4vw, 48px);
   }
 
-  .baiooc-award-medal {
-    width: clamp(152px, 17vw, 196px);
+  .baiooc-award-art {
+    width: clamp(168px, 19vw, 216px);
   }
 
   .baiooc-award-heading h2 {
