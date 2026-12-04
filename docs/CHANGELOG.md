@@ -3,6 +3,30 @@
 Este historial registra cambios ya aplicados. El comportamiento vigente se
 documenta en `CURRENT_SYSTEM.md` y los procedimientos en `OPERATIONS.md`.
 
+## 2026-12-03 — Paleta cálida y acceso al premio BAIOOC (1.17.2)
+
+- El banner usa crema y dorado y presenta **Ver premio** como único enlace.
+
+## 2026-12-03 — Banner claro para la medalla BAIOOC (1.17.1)
+
+- La medalla se integra a un fondo crema y salvia con un acento dorado. Una
+  máscara oculta el fondo negro de la imagen y conserva el arte del premio.
+
+## 2026-12-03 — Medalla de oro BAIOOC 2026 (1.17.0)
+
+- El inicio destaca el oro del blend RaSel con la medalla, una explicación
+  breve de la cata a ciegas y accesos a la tienda y a la cobertura del premio.
+- Tienda enlaza al reconocimiento desde una mención encima del catálogo.
+
+## 2026-11-24 — Checkout, conciliación manual y disponibilidad (1.16.6)
+
+- Cada ciclo del carrito recupera el pedido o la reserva existente al repetir
+  el envío. Mercado Pago conserva la preferencia del mismo borrador.
+- El comando y el admin comparten la conciliación. Los lotes priorizan reservas
+  vencidas y los estados dudosos conservan el stock para revisión.
+- El workflow de Meta admite una comprobación externa de catálogo con
+  validación de frescura. La comprobación programada requiere activación.
+
 ## 2026-11-23 — Menos consultas de navegación y Meta (1.16.5)
 
 - La analítica actualiza los totales diarios juntos, omite nuevas señales de

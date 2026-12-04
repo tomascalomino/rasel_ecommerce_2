@@ -73,6 +73,138 @@ a {
   height: 22px
 }
 
+.baiooc-award {
+  --award-cream: #fcf8ec;
+  --award-honey: #f0e3c6;
+  --award-ink: #293621;
+  --award-copy: #3e4936;
+  --award-gold: #73521c;
+  --award-rule: #b99451;
+  --award-border: #cdba8e;
+  --award-halo: rgba(221, 178, 91, .36);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "medal heading"
+    "copy copy"
+    "source source";
+  align-items: center;
+  gap: 12px clamp(11px, 3.5vw, 16px);
+  padding: clamp(14px, 4vw, 40px);
+  margin-bottom: 26px;
+  scroll-margin-top: 100px;
+  border: 1px solid var(--award-border);
+  border-radius: var(--radius);
+  background: linear-gradient(115deg, var(--award-cream), var(--award-honey));
+  color: var(--award-ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.baiooc-award-art {
+  grid-area: medal;
+  display: grid;
+  place-items: center;
+  width: clamp(76px, 24vw, 110px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--award-halo), transparent 71%);
+}
+
+.baiooc-award-medal {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask: url("../img/baiooc-2026-silhouette.png") center / contain no-repeat;
+}
+
+.baiooc-award-heading {
+  grid-area: heading;
+}
+
+.baiooc-award-edition {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 5px;
+  color: var(--award-gold);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.baiooc-award-edition::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: var(--award-rule);
+}
+
+.baiooc-award-heading h2 {
+  margin: 0;
+  font: 600 clamp(1.375rem, 6.7vw, 2.375rem)/1.08 var(--font-serif);
+}
+
+.baiooc-award-copy {
+  grid-area: copy;
+  max-width: 52ch;
+  margin: 0;
+  color: var(--award-copy);
+  line-height: 1.45;
+}
+
+.baiooc-award-source,
+.baiooc-award-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.baiooc-award-source {
+  grid-area: source;
+  justify-self: start;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.baiooc-award-note {
+  gap: 8px;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border: 1px solid #bba472;
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--deep-olive);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.baiooc-award a:focus-visible,
+.baiooc-award-note:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 769px) {
+  .baiooc-award {
+    grid-template-areas:
+      "medal heading"
+      "medal copy"
+      "medal source";
+    row-gap: 8px;
+    column-gap: clamp(24px, 4vw, 48px);
+  }
+
+  .baiooc-award-art {
+    width: clamp(168px, 19vw, 216px);
+  }
+
+  .baiooc-award-heading h2 {
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+  }
+}
+
 .topbar {
   position: sticky;
   top: 0;
