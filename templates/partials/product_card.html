@@ -1,0 +1,42 @@
+{% load catalog %}
+<article class="card product">
+  <a href="{% url 'shop:product_detail' product.slug %}" class="product-media" aria-label="Ver {{ product.name }}">
+    {% if product.image %}
+      <img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+      <div class="ph"></div>
+    {% endif %}
+    {% if catalog_details %}
+      <span class="product-category-label">
+        {% with name=product.name|lower %}
+          {% if 'pack' in name or 'caja' in name %}Packs{% else %}Botellas{% endif %}
+        {% endwith %}
+      </span>
+    {% endif %}
+  </a>
+
+  <div class="product-body">
+    <div class="product-card-heading">
+      <p class="product-card-name">{{ product.name|display_product_name }}</p>
+      {% if product.in_stock %}
+        <span class="badge">Stock</span>
+      {% else %}
+        <span class="badge stock-off">Sin stock</span>
+      {% endif %}
+    </div>
+    {% if catalog_details %}
+      <p class="product-card-description">{{ product.short_description|default:"RaSel Blend. Sabor único y equilibrado." }}</p>
+    {% endif %}
+
+    <div class="row product-price-row">
+      {% include "partials/product_card_price.html" with product=product show_mp_price=show_mp_price offline_discount_percent=offline_discount_percent only %}
+      {% if product.in_stock %}
+        <a class="btn btn-primary btn-small product-buy-button"
+           href="{% url 'shop:product_detail' product.slug %}"
+           data-quick-add-open="quick-add-{{ product.pk }}">Comprar</a>
+      {% else %}
+        <a class="btn btn-lite btn-small product-view-button" href="{% url 'shop:product_detail' product.slug %}">Ver</a>
+      {% endif %}
+    </div>
+  </div>
+</article>

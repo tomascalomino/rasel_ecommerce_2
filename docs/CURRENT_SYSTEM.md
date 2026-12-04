@@ -61,9 +61,10 @@ UptimeRobot → GET https://rasel.ar/healthz
   regular debe superar al de venta. Inicio, tienda, recomendaciones, detalle y
   compra rápida agrupan la oferta en un panel: **Precio de lista** acompaña el
   importe regular tachado y debajo se muestra el texto administrable en
-  mayúsculas, sin alterar el valor guardado. El precio de venta se identifica
-  con “Pagando a través de” y el logo de Mercado Pago cuando ese checkout está
-  disponible; su burbuja verde calcula el ahorro contra el precio de lista,
+  mayúsculas, sin alterar el valor guardado. Cuando corresponde, el precio de
+  venta se identifica con el logo de Mercado Pago. En las tarjetas cada medio
+  está al lado de su precio y en la ficha aparece encima. La burbuja verde
+  calcula el ahorro contra el precio de lista,
   redondeado al entero más cercano y con **<1% OFF** para diferencias menores a
   0,5%. La sección principal de efectivo o transferencia usa un fondo oliva
   suave y muestra **X% OFF ADICIONAL**, donde X es exactamente el porcentaje
@@ -72,8 +73,10 @@ UptimeRobot → GET https://rasel.ar/healthz
   aparece sin campaña de lista; con 0% se oculta toda la sección offline. En tarjetas,
   todos los importes pertenecen a la misma variante activa más económica; en
   detalle y compra rápida cambian juntos al elegir la presentación. El botón
-  **Comprar** de las tarjetas usa un oliva medio, ligeramente más claro que los
-  demás botones principales, manteniendo texto blanco y hover oscuro. Estos
+  **Comprar** de las tarjetas usa un oliva medio y ocupa todo el ancho en
+  celular. Las tarjetas de inicio, tienda y recomendaciones comparten el
+  diseño y muestran los tamaños con la unidad «ml» separada. El encabezado de
+  Tienda reúne el título y el acceso a la medalla antes del catálogo. Estos
   comparativos no aparecen en carrito, checkout, órdenes ni emails y nunca
   modifican por sí mismos el importe cobrado.
 - La sección **Nuestra selección** del inicio muestra hasta tres productos
@@ -116,11 +119,15 @@ UptimeRobot → GET https://rasel.ar/healthz
   El título y los dos botones se superponen sobre la
   mesa, con un degradado crema y texto oscuro. La descripción y los beneficios
   quedan debajo; así el acceso a tienda aparece antes de terminar el video.
-  La altura del área visual se limita a 700 px; cuando ese límite reduce el
-  ancho del video, la escena completa se centra sobre fondo crema. Los botones
-  conservan dos columnas y un mínimo táctil de 50 px en celular.
+  La barra de navegación y la franja de envío son más compactas en celular.
+  El área visual se limita a 700 px y al 78% de la altura visible cuando el
+  navegador admite esa unidad. Si el límite reduce el ancho del video, la
+  escena completa se centra sobre fondo crema. Los botones conservan dos
+  columnas y un mínimo táctil de 50 px en celular.
   La burbuja flotante de WhatsApp se oculta mientras esos botones están visibles
-  y reaparece al desplazarse fuera de ellos, evitando superponer controles.
+  y reaparece al desplazarse fuera de ellos. También se oculta si se superpone
+  a un indicador de stock, un precio o un control de compra en el catálogo o
+  una ficha.
   Sin JavaScript se omite esa burbuja en el inicio móvil; permanece disponible
   el enlace de WhatsApp de compras mayoristas.
   El MP4 H.264 de
@@ -144,6 +151,10 @@ UptimeRobot → GET https://rasel.ar/healthz
   juntos el precio de venta, el precio regular y el texto de promoción. Rechaza campañas
   incompletas o un precio regular que no sea mayor al vigente. Las imágenes de
   producto se cargan desde el admin y quedan en R2 en producción.
+- La ficha muestra el nombre y el acceso a Tienda antes de la foto en celular,
+  con un marco más bajo y la foto completa. En escritorio, la foto queda
+  en la columna izquierda y empieza a la altura del encabezado de la ficha.
+  El degradado de fondo de la tienda aparece una vez, al comienzo de la página.
 - El carrito se guarda en la sesión del navegador con `variant_id` como clave.
   No hay login, persistencia entre dispositivos ni reserva de stock al agregar
   al carrito.
@@ -190,9 +201,9 @@ confirmar el resumen. El botón indica «Procesando…» mientras se envía.
   juntos. En las vidrieras, los importes forman un panel delineado: arriba
   aparecen **Precio de lista**, el regular tachado y la campaña en mayúsculas.
   El precio de venta ocupa el nivel intermedio, lleva el OFF calculado contra el
-  regular y se identifica con “Pagando a través de” y el logo horizontal
-  transparente de Mercado Pago cuando ese checkout y el descuento offline están
-  activos. El importe exacto por efectivo o transferencia aparece debajo como
+  regular y se identifica con el logo horizontal transparente de Mercado Pago
+  cuando ese checkout y el descuento offline están activos. El importe exacto
+  por efectivo o transferencia aparece debajo como
   precio principal en verde oscuro, sobre un fondo oliva suave, y lleva la tasa
   global administrable como **X% OFF ADICIONAL**. En móvil, importes, insignias y
   medios de pago se ajustan o envuelven sin superponer precios de cinco cifras.
