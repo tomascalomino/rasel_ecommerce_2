@@ -3,6 +3,26 @@
 Este historial registra cambios ya aplicados. El comportamiento vigente se
 documenta en `CURRENT_SYSTEM.md` y los procedimientos en `OPERATIONS.md`.
 
+## 2026-12-04 — Ajuste de espaciado en la portada móvil (1.17.5)
+
+- La descripción luce más cerca de los botones de portada. El control de
+  pausa ocupa menos espacio visual y conserva su altura táctil de 44 px.
+
+## 2026-12-04 — Ancho del video de portada en celular (1.17.4)
+
+- La altura de la ventana adapta el degradado y los controles. El video
+  ocupa el ancho disponible en proporción 9:16 hasta el límite de 700 px.
+
+## 2026-12-04 — Portada, catálogo y fichas más compactos en celular (1.17.3)
+
+- La navegación y la franja de envío ocupan menos altura en celular. El video
+  conserva su encuadre y el acceso a Tienda aparece más arriba.
+- Las tarjetas destacan la presentación, alinean cada precio con su medio de
+  pago y ensanchan **Comprar** en celular. La ficha presenta el nombre antes
+  de la foto en celular y alinea la foto con el encabezado en escritorio.
+- El fondo crema continúa al desplazarse y WhatsApp deja visibles el stock,
+  los precios y los controles de compra cuando coinciden con la burbuja en celular.
+
 ## 2026-12-03 — Paleta cálida y acceso al premio BAIOOC (1.17.2)
 
 - El banner usa crema y dorado y presenta **Ver premio** como único enlace.

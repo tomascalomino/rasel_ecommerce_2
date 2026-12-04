@@ -5,11 +5,9 @@
 {% block title %}RaSel — Tienda{% endblock %}
 
 {% block content %}
-<div class="page-header">
-  <div class="eyebrow"><span class="dot"></span><span>Nuestra selección</span></div>
+<div class="page-header shop-page-header">
   <div class="section-head page-intro">
     <h1 class="h1 section-title">Tienda</h1>
-    <span class="badge">Premium · Andalgalá · ARS</span>
   </div>
   {% include "partials/divider_olive.html" %}
 </div>
@@ -118,54 +116,7 @@
 <!-- Grilla de Productos -->
 <div class="shop-grid">
   {% for p in page_obj %}
-  <div class="card product">
-    <a href="{% url 'shop:product_detail' p.slug %}" class="product-media" aria-label="Ver {{ p.name }}">
-      {% if p.image %}
-      <img class="product-img" src="{{ p.image.url }}" alt="{{ p.name }}">
-      {% else %}
-      <div class="ph"></div>
-      {% endif %}
-      <span class="product-category-label">
-        {% if 'Pack' in p.name or 'pack' in p.name %}
-        Packs
-        {% else %}
-        Botellas
-        {% endif %}
-      </span>
-    </a>
-
-    <div class="product-body">
-      <div class="row">
-        <div class="name-row">
-          <span class="icon">{% include "partials/icons/bottle.svg" %}</span>
-          {{ p.name }}
-        </div>
-        {% if p.in_stock %}
-        <span class="badge">Stock</span>
-        {% else %}
-        <span class="badge stock-off">Sin stock</span>
-        {% endif %}
-      </div>
-
-      <div class="muted">
-        {{ p.short_description|default:"RaSel Blend. Sabor único y equilibrado." }}
-      </div>
-      <div class="spacer"></div>
-
-      <div class="row product-price-row">
-        {% include "partials/product_card_price.html" with product=p show_mp_price=mp_checkout_enabled offline_discount_percent=offline_payment_discount_percent only %}
-        {% if p.in_stock %}
-          <a
-            class="btn btn-primary btn-small product-buy-button"
-            href="{% url 'shop:product_detail' p.slug %}"
-            data-quick-add-open="quick-add-{{ p.pk }}"
-          >Comprar</a>
-        {% else %}
-          <a class="btn btn-lite btn-small" href="{% url 'shop:product_detail' p.slug %}">Ver</a>
-        {% endif %}
-      </div>
-    </div>
-  </div>
+  {% include "partials/product_card.html" with product=p catalog_details=True show_mp_price=mp_checkout_enabled offline_discount_percent=offline_payment_discount_percent only %}
   {% if p.in_stock %}
     {% include "partials/product_quick_add_dialog.html" with product=p %}
   {% endif %}

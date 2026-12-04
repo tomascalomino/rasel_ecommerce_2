@@ -2,11 +2,17 @@
 {% load static %}
 {% load money %}
 {% load l10n %}
+{% load catalog %}
 
 {% block title %}RaSel — {{ product.name }}{% endblock %}
 
 {% block content %}
 <div class="card product-detail">
+  <header class="product-head">
+    <a class="product-back" href="{% url 'shop:product_list' %}"><span aria-hidden="true">←</span> Volver a la tienda</a>
+    <h1 class="h2 product-intro">{{ product.name|display_product_name }}</h1>
+    <p class="muted product-detail-description">{{ product.short_description|default:"Aceite de oliva premium." }}</p>
+  </header>
 
   <div class="detail-media">
     {% if product.image %}
@@ -19,19 +25,6 @@
   </div>
 
   <div class="card-inner">
-
-    <div class="row product-head">
-      <div class="product-title-wrap">
-        <span class="icon">{% include "partials/icons/bottle.svg" %}</span>
-        <div>
-          <div class="eyebrow"><span class="dot"></span><span>RaSel · Blend</span></div>
-          <h1 class="h2 product-intro">{{ product.name }}</h1>
-          <div class="muted">{{ product.short_description|default:"Aceite de oliva premium." }}</div>
-        </div>
-      </div>
-
-      <a class="btn btn-small" href="{% url 'shop:product_list' %}">← Volver</a>
-    </div>
 
     {% if product.min_price_ars %}
       <div class="detail-price-block" aria-live="polite">
@@ -51,6 +44,14 @@
             <div class="price-campaign-label" id="product-promotion-label">{{ product.promotion_label }}</div>
           </div>
           <div class="price-sale-section detail-sale-price{% if not product.offline_price_ars %} is-primary{% endif %}">
+            <div class="payment-method-copy">
+              {% if product.offline_price_ars and mp_checkout_enabled %}
+                <span>Pagando a través de</span>
+                <img src="{% static 'img/mercado-pago-horizontal.svg' %}" alt="Mercado Pago">
+              {% else %}
+                <span>Precio de venta</span>
+              {% endif %}
+            </div>
             <div class="price-amount-badge-row">
               <strong class="sale-price-amount" id="product-current-price">{{ product.min_price_ars|ars }}</strong>
               <span
@@ -60,18 +61,11 @@
                 {% if not product.compare_at_price_ars %}hidden{% endif %}
               >{{ product.promotion_discount_label }}</span>
             </div>
-            <div class="payment-method-copy">
-            {% if product.offline_price_ars and mp_checkout_enabled %}
-              <span>Pagando a través de</span>
-              <img src="{% static 'img/mercado-pago-horizontal.svg' %}" alt="Mercado Pago">
-            {% else %}
-              <span>Precio de venta</span>
-            {% endif %}
-            </div>
           </div>
           {% if product.offline_price_ars %}
             <div class="price-panel-divider" aria-hidden="true"></div>
             <div class="price-offline-section detail-offline-price">
+              <span class="offline-method-copy">Efectivo o transferencia</span>
               <div class="price-amount-badge-row">
                 <strong class="offline-price-amount" id="product-offline-price">{{ product.offline_price_ars|ars }}</strong>
                 <span
@@ -80,7 +74,6 @@
                   aria-label="{{ offline_payment_discount_percent }}% off adicional pagando con efectivo o transferencia"
                 >{{ offline_payment_discount_percent }}% OFF ADICIONAL</span>
               </div>
-              <span class="offline-method-copy">Efectivo o transferencia</span>
             </div>
           {% endif %}
         </div>
@@ -225,41 +218,7 @@
 
   <div class="grid">
     {% for p in related_products %}
-    <div class="card product">
-      <a href="{% url 'shop:product_detail' p.slug %}" class="product-media" aria-label="Ver {{ p.name }}">
-        {% if p.image %}
-          <img class="product-img" src="{{ p.image.url }}" alt="{{ p.name }}">
-        {% else %}
-          <div class="ph"></div>
-        {% endif %}
-      </a>
-      <div class="product-body">
-        <div class="row">
-          <div class="name-row">
-            <span class="icon">{% include "partials/icons/bottle.svg" %}</span>
-            {{ p.name }}
-          </div>
-          {% if p.in_stock %}
-            <span class="badge">Stock</span>
-          {% else %}
-            <span class="badge stock-off">Sin stock</span>
-          {% endif %}
-        </div>
-        <div class="spacer"></div>
-        <div class="row product-price-row">
-          {% include "partials/product_card_price.html" with product=p show_mp_price=mp_checkout_enabled offline_discount_percent=offline_payment_discount_percent only %}
-          {% if p.in_stock %}
-            <a
-              class="btn btn-primary btn-small product-buy-button"
-              href="{% url 'shop:product_detail' p.slug %}"
-              data-quick-add-open="quick-add-{{ p.pk }}"
-            >Comprar</a>
-          {% else %}
-            <a class="btn btn-lite btn-small" href="{% url 'shop:product_detail' p.slug %}">Ver</a>
-          {% endif %}
-        </div>
-      </div>
-    </div>
+    {% include "partials/product_card.html" with product=p show_mp_price=mp_checkout_enabled offline_discount_percent=offline_payment_discount_percent only %}
     {% if p.in_stock %}
       {% include "partials/product_quick_add_dialog.html" with product=p %}
     {% endif %}
