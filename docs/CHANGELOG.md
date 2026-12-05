@@ -3,6 +3,13 @@
 Este historial registra cambios ya aplicados. El comportamiento vigente se
 documenta en `CURRENT_SYSTEM.md` y los procedimientos en `OPERATIONS.md`.
 
+## 2026-12-04 — Pausa nocturna de Render (1.18.0)
+
+- GitHub Actions admite suspender la tienda de 04:00 a 05:00, hora de Buenos
+  Aires, con reintentos de reactivación y verificación de `/healthz`.
+- La programación queda desactivada hasta habilitarla en el Environment de
+  producción. Staging admite una prueba manual del ciclo completo.
+
 ## 2026-12-04 — Ajuste de espaciado en la portada móvil (1.17.5)
 
 - La descripción luce más cerca de los botones de portada. El control de

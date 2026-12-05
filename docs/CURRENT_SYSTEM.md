@@ -33,6 +33,12 @@ UptimeRobot → GET https://rasel.ar/healthz
 - **UptimeRobot** mantiene activo el plan gratuito de Render consultando
   `/healthz`. Ese endpoint confirma que Django responde, pero no verifica Neon,
   R2 ni Brevo.
+- El workflow **Render night pause** permite suspender el servicio productivo
+  a las 04:00 y reactivarlo a las 05:00, hora de Buenos Aires, para reservar horas
+  de la cuota de Render Free. Reintenta la reactivación y verifica `/healthz`.
+  Requiere un secreto y una habilitación explícita en el Environment de GitHub
+  `render-production`. La tienda y el checkout quedan indisponibles durante
+  cada suspensión efectiva.
 - El workflow existente de Meta admite una comprobación HTTP externa del
   catálogo. Exige el HTML de la tienda y un identificador fresco de respuesta.
   Corre en la misma ejecución de quince minutos cuando se habilita en
